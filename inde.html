@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Digital - Accueil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&family=JetBrains+Mono:wght@400&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); color: #e0e0e0; line-height: 1.6; overflow-x: hidden; position: relative; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%2300d4ff" opacity="0.1"/><circle cx="20" cy="80" r="0.5" fill="%2300ff88" opacity="0.2"/><circle cx="80" cy="20" r="0.8" fill="%23ff0080" opacity="0.15"/></svg>') repeat; z-index: -1; animation: float 20s infinite linear; }
+        @keyframes float { 0% { transform: translateY(0); } 100% { transform: translateY(-100px); } }
+        header { background: rgba(0, 123, 255, 0.1); backdrop-filter: blur(10px); color: #00d4ff; padding: 60px 20px; text-align: center; border-bottom: 1px solid rgba(0, 212, 255, 0.3); font-family: 'JetBrains Mono', monospace; position: relative; }
+        header h1 { font-family: 'Poppins', sans-serif; animation: typing 3s steps(20, end); overflow: hidden; white-space: nowrap; border-right: 2px solid #00d4ff; }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        nav { background: rgba(26, 26, 46, 0.9); padding: 15px; text-align: center; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 212, 255, 0.2); }
+        nav a { color: #00d4ff; margin: 0 20px; text-decoration: none; font-weight: 500; transition: all 0.3s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 2px; background: #00ff88; transition: all 0.3s; transform: translateX(-50%); }
+        nav a:hover::after { width: 100%; }
+        nav a:hover { color: #00ff88; text-shadow: 0 0 10px #00ff88; transform: translateY(-2px); }
+        section { padding: 50px 20px; max-width: 1100px; margin: 20px auto; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); transition: transform 0.3s; }
+        section:hover { transform: scale(1.02); }
+        h2 { color: #00d4ff; font-family: 'Poppins', sans-serif; text-align: center; margin-bottom: 30px; text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+        .cta { background: linear-gradient(45deg, #00d4ff, #00ff88, #ff0080); color: #0f0f23; padding: 15px 30px; border: none; border-radius: 30px; font-size: 18px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4); font-weight: 700; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4); } 50% { box-shadow: 0 4px 25px rgba(0, 212, 255, 0.8); } 100% { box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4); } }
+        .cta:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0, 212, 255, 0.6); }
+        .event, .project { padding: 25px; margin: 20px 0; background: rgba(0, 212, 255, 0.1); border-radius: 15px; border: 1px solid rgba(0, 212, 255, 0.3); display: flex; align-items: center; transition: all 0.3s; position: relative; }
+        .event:hover, .project:hover { background: rgba(0, 212, 255, 0.2); transform: translateY(-5px) rotate(1deg); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5); }
+        .event img, .project img { width: 120px; height: 80px; object-fit: cover; border-radius: 10px; margin-right: 20px; transition: transform 0.3s; }
+        .event img:hover, .project img:hover { transform: scale(1.1); }
+        footer { background: rgba(15, 15, 35, 0.9); color: #e0e0e0; text-align: center; padding: 20px; backdrop-filter: blur(10px); border-top: 1px solid rgba(0, 212, 255, 0.2); }
+        img { max-width: 100%; height: auto; border-radius: 10px; transition: filter 0.3s; }
+        img:hover { filter: brightness(1.2); }
+        form { display: grid; gap: 15px; }
+        input, textarea { padding: 12px; border: 1px solid rgba(0, 212, 255, 0.5); border-radius: 10px; background: rgba(255, 255, 255, 0.1); color: #e0e0e0; transition: all 0.3s; }
+        input:focus, textarea:focus { border-color: #00ff88; box-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+        button { background: linear-gradient(45deg, #00d4ff, #00ff88); color: #0f0f23; padding: 12px; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; font-weight: 500; }
+        button:hover { transform: scale(1.05); }
+        .team-member { text-align: center; margin: 20px; transition: transform 0.3s; }
+        .team-member:hover { transform: scale(1.05); }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .blog-post { border-bottom: 1px solid rgba(0, 212, 255, 0.3); padding: 20px 0; transition: background 0.3s; }
+        .blog-post:hover { background: rgba(0, 212, 255, 0.1); }
+        #scrollTop { position: fixed; bottom: 20px; right: 20px; background: #00d4ff; color: #0f0f23; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; display: none; transition: all 0.3s; }
+        #scrollTop:hover { background: #00ff88; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-code"></i> Club Digital</h1>
+        <p>Innover. Apprendre. Collaborer.</p>
+        <button class="cta" onclick="document.getElementById('join').scrollIntoView();">Rejoignez-nous</button>
+    </header>
+    
+    <nav>
+        <a href="#home"><i class="fas fa-home"></i> Accueil</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> À Propos</a>
+        <a href="#projects"><i class="fas fa-project-diagram"></i> Projets</a>
+        <a href="#events"><i class="fas fa-calendar-alt"></i> Événements</a>
+        <a href="#blog"><i class="fas fa-blog"></i> Blog</a>
+        <a href="#gallery"><i class="fas fa-images"></i> Galerie</a>
+        <a href="#join"><i class="fas fa-user-plus"></i> Rejoignez-nous</a>
+    </nav>
+    
+    <section id="home">
+        <h2>Accueil</h2>
+        <p>Le Club Digital rassemble les étudiants passionnés par l'IA, les bases de données et l'informatique. Notre mission : créer des projets impactants et explorer le futur numérique.</p>
+        <p><strong>Slogan :</strong> “Construisons l'avenir ensemble.”</p>
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ordinateur et code informatique">
+        <br><br>
+        <button class="cta">Explorer nos projets</button>
+    </section>
+    
+    <section id="about">
+        <h2>À Propos</h2>
+        <p>Fondé en 2023, le Club Digital vise à rendre la tech accessible à tous. Nous organisons des ateliers, hackathons et événements pour développer vos compétences.</p>
+        <h3>Équipe</h3>
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Fondateur" style="width:100px; height:100px; border-radius:50%;">
+                <p><strong>Alex (Fondateur)</strong><br>RH & Organisation</p>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="IT" style="width:100px; height:100px; border-radius:50%;">
+                <p><strong>Sara (IT)</strong><br>Développement & IA</p>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Media" style="width:100px; height:100px; border-radius:50%;">
+                <p><strong>Marc (Media)</strong><br>Communication & Design</p>
+            </div>
+        </div>
+        <p><em>Message du fondateur :</em> "Rejoignez-nous pour innover et changer le monde !"</p>
+    </section>
+    
+    <section id="projects">
+        <h2>Projets & Activités</h2>
+        <div class="project">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="App IA">
+            <div>
+                <h3>App de Reconnaissance IA</h3>
+                <p>App mobile avec IA pour identifier des objets. Équipe : Alex & Sara. <a href="https://github.com/example" target="_blank">GitHub</a></p>
+            </div>
+        </div>
+        <div class="project">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Base de données">
+            <div>
+                <h3>Base de Données Étudiante</h3>
+                <p>Système de gestion de données. En développement – Contribuez !</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="events">
+        <h2>Événements</h2>
+        <div class="event">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Hackathon">
+            <div>
+                <h3>Hackathon IA</h3>
+                <p>15 Oct 2023, 19h. Atelier pratique sur l'IA.</p>
+            </div>
+        </div>
+        <div class="event">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Workshop">
+            <div>
+                <h3>Workshop Bases de Données</h3>
+                <p>22 Oct 2023, 20h. Découvrez SQL et NoSQL.</p>
+            </div>
+        </div>
+        <p>Calendrier : Suivez-nous sur Discord !</p>
+    </section>
+    
+    <section id="blog">
+        <h2>Blog / Nouvelles</h2>
+        <div class="blog-post">
+            <h3>Comment nous avons construit notre première app</h3>
+            <p>Par Sara : Tutoriel étape par étape sur l'IA...</p>
+            <small>1er Oct 2023</small>
+        </div>
+        <div class="blog-post">
+            <h3>Réflexions sur l'avenir de la tech</h3>
+            <p>Envoyez vos articles pour contribuer !</p>
+            <small>5 Oct 2023</small>
+        </div>
+    </section>
+    
+    <section id="gallery">
+        <h2>Galerie / Médias</h2>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Réunion">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Projet">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Événement">
+        </div>
+    </section>
+    
+    <section id="join">
+        <h2>Rejoignez-nous / Contact</h2>
+        <p>Devenez membre et participez à nos aventures tech !</p>
+        <form action="#" method="post">
+            <label for="name">Nom :</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" required>
+            <label for="message">Message :</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <button type="submit">S'inscrire</button>
+        </
